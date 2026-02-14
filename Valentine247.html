@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Миний Валентин болох уу? ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-pink: #fff0f3;
+            --main-pink: #ff85a1;
+            --dark-pink: #ff4d6d;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--bg-pink);
+            font-family: 'Varela Round', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ✨ Background Decorations */
+        .floating-hearts-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* 📱 Mobile Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 380px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.15);
+            border: 4px solid var(--white);
+        }
+
+        /* 🐻 Bear/GIF Area */
+        .gif-container {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .gif-container img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 20px;
+        }
+
+        /* ✍️ Text Styles */
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: var(--dark-pink);
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        .success-text {
+            display: none;
+            color: var(--dark-pink);
+            font-family: 'Pacifico', cursive;
+            font-size: 2rem;
+            animation: popIn 0.5s ease-out forwards;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* 🔘 Buttons Group */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            position: relative;
+            min-height: 150px;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            padding: 15px 40px;
+            width: 80%;
+            max-width: 200px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        #yesBtn {
+            background-color: #4CAF50; /* Green like the screenshot */
+            color: white;
+            z-index: 100;
+        }
+
+        #noBtn {
+            background-color: #f44336; /* Red like the screenshot */
+            color: white;
+            position: relative;
+        }
+
+        /* 🎈 Heart Animation Particles */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+            animation: flyUp linear forwards;
+        }
+
+        @keyframes flyUp {
+            0% { transform: translateY(0) rotate(0); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Footer Decoration */
+        .footer-note {
+            position: absolute;
+            bottom: 15px;
+            width: 100%;
+            font-size: 12px;
+            color: var(--main-pink);
+            font-weight: bold;
+            opacity: 0.7;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .made-with {
+            border: 1px dashed var(--main-pink);
+            padding: 2px 8px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="floating-hearts-bg" id="hearts-bg"></div>
+
+    <div class="container" id="card">
+        <div class="gif-container">
+            <img id="main-gif" src="c:\Users\khusl\Downloads\animated-bear-is-in-love-obdfb0txoitfinz6.webp">
+        </div>
+
+        <h1 id="question">Will you be my Valentine! 🥰</h1>
+        <div id="success-message" class="success-text">Happy Valentine's Day! ❤️</div>
+
+        <div class="btn-group" id="btn-group">
+            <button class="btn" id="yesBtn" onclick="celebrate()">Yes</button>
+            <button class="btn" id="noBtn" onmouseover="dodge()" onclick="dodge()">No</button>
+        </div>
+
+        <div class="footer-note">
+            <span class="made-with">Made with all my love ❤️</span>
+            <span class="made-with">Made with ❤️</span>
+        </div>
+    </div>
+
+    <script>
+        let yesScale = 1;
+        let noClicks = 0;
+
+        // 1. Initial Hearts Background
+        function createInitialHearts() {
+            const bg = document.getElementById('hearts-bg');
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.style.position = 'absolute';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = Math.random() * 100 + 'vh';
+                heart.style.opacity = '0.2';
+                heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+                bg.appendChild(heart);
+            }
+        }
+
+        // 2. Dodge Button Logic
+        function dodge() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            
+            // Random Jump
+            const x = Math.random() * (window.innerWidth - 120);
+            const y = Math.random() * (window.innerHeight - 60);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            // Increase Yes Button Size
+            yesScale += 0.3;
+            yesBtn.style.transform = `scale(${yesScale})`;
+            
+            // Add some hearts when dodging
+            spawnParticles('🌸', 2);
+            noClicks++;
+        }
+
+        // 3. Celebrate Logic
+        function celebrate() {
+    const card = document.getElementById('card');
+    const img = document.getElementById('main-gif'); // Энэ нь одоо зураг болно
+    const question = document.getElementById('question');
+    const successMsg = document.getElementById('success-message');
+    const btnGroup = document.getElementById('btn-group');
+
+    // 1. GIF-ийн оронд өөрийн зургийн ЛИНК-ийг энд тавина
+    img.src = "https://i.postimg.cc/1XzWDty5/613036191-1893224754918327-3678523221716542380-n.jpg"; 
+    
+    // 2. Зургийг хөдөлгөөнтэй (GIF шиг) болгох класс нэмэх
+    img.classList.add('heart-beat-animation');
+
+    // Текст болон товчлуурыг нуух
+    question.style.display = 'none';
+    btnGroup.style.display = 'none';
+    successMsg.style.display = 'block';
+
+    // Картны загварыг шинэчлэх
+    card.style.borderColor = "#ff4d6d";
+    card.style.boxShadow = "0 0 50px rgba(255, 77, 109, 0.4)";
+
+    // Зүрхэн бороо оруулах
+    setInterval(() => {
+        spawnParticles('❤️', 1);
+        spawnParticles('💗', 1);
+        spawnParticles('🌸', 1);
+    }, 100);
+}
+
+        // 4. Particle Spawner
+        function spawnParticles(symbol, count) {
+            for(let i=0; i<count; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.innerHTML = symbol;
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.top = '100vh';
+                p.style.fontSize = Math.random() * 25 + 15 + 'px';
+                p.style.animationDuration = Math.random() * 2 + 2 + 's';
+                document.body.appendChild(p);
+                
+                setTimeout(() => p.remove(), 4000);
+            }
+        }
+
+        createInitialHearts();
+    </script>
+</body>
+</html>
